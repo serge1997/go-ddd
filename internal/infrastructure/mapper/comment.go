@@ -5,8 +5,8 @@ import (
 	"github.com/serge1997/go-ddd/internal/infrastructure/model"
 )
 
-func ToCommentRaw(m *model.CommentModel) *commentdto.Raw {
-	return &commentdto.Raw{
+func ToCommentRow(m *model.CommentModel) *commentdto.Row {
+	return &commentdto.Row{
 		Id:         m.Id,
 		Content:    m.Content,
 		CreatedAt:  m.CreatedAt,

@@ -17,17 +17,17 @@ func NewCommentRepository(db *gorm.DB) commentRepository {
 	return commentRepository{db}
 }
 
-func (c commentRepository) Save(ctx context.Context, com *comment.Comment) (*commentdto.Raw, error) {
+func (c commentRepository) Save(ctx context.Context, com *comment.Comment) (*commentdto.Row, error) {
 	m := model.NewCommentModel(com)
 	err := c.db.WithContext(ctx).Preload("Author").Save(m).Error
 	if err != nil {
 		return nil, err
 	}
-	return mapper.ToCommentRaw(m), nil
+	return mapper.ToCommentRow(m), nil
 }
 
-func (c commentRepository) FindByPost(ctx context.Context, postId int) ([]commentdto.Raw, error) {
-	var rows []commentdto.Raw
+func (c commentRepository) FindByPost(ctx context.Context, postId int) ([]commentdto.Row, error) {
+	var rows []commentdto.Row
 	err := c.db.WithContext(ctx).Table("comments as c").
 		Select(`c.id, c.author_id, u.name as author_name,
 			c.content, c.created_at, c.updated_at

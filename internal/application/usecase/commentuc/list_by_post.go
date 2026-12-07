@@ -16,8 +16,8 @@ func NewListByPostUseCase(repo comment.Repository) ListByPostUseCase {
 	return ListByPostUseCase{repo}
 }
 
-func (c *ListByPostUseCase) Execute(ctx context.Context) result.Result[[]commentdto.Response] {
-	rows, err := c.repo.FindByPost(ctx, 34)
+func (c *ListByPostUseCase) Execute(ctx context.Context, postId int) result.Result[[]commentdto.Response] {
+	rows, err := c.repo.FindByPost(ctx, postId)
 	if err != nil {
 		return result.Fail[[]commentdto.Response](err)
 	}

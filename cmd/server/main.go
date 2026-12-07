@@ -9,5 +9,5 @@ import (
 
 func main() {
 	app := app.New()
-	log.Fatal(app.Start())
+	log.Fatal(app.Listen(":3000"))
 }

@@ -15,5 +15,6 @@ func CommentRouter(r *chi.Mux, useCases commentuc.UseCase) {
 
 func commentRoutes(r *chi.Mux, useCases commentuc.UseCase) http.Handler {
 	r.Get("/listByPost/{postId}", controller.ListCommentByPost(useCases.ListByPost))
+	r.Post("/", controller.StoreComment(useCases.Create))
 	return r
 }

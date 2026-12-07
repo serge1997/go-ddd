@@ -16,8 +16,9 @@ func NewCreateUseCase(repo comment.Repository) CreateUseCase {
 	return CreateUseCase{repo}
 }
 
-func (c *CreateUseCase) Execute(ctx context.Context) result.Result[commentdto.Response] {
-	resp, err := c.repo.Save(ctx, &comment.Comment{})
+func (c *CreateUseCase) Execute(ctx context.Context, dto commentdto.CommentCreateDTO) result.Result[commentdto.Response] {
+	com := comment.New(dto, 1)
+	resp, err := c.repo.Save(ctx, com)
 	if err != nil {
 		return result.Fail[commentdto.Response](err)
 	}

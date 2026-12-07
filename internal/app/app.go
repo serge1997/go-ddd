@@ -1,37 +1,28 @@
 package app
 
 import (
+	"fmt"
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
 )
 
-type option func(*app)
 type app struct {
 	*chi.Mux
 	server *http.Server
 }
 
-func New(opts ...option) *app {
+func New() *app {
 	a := &app{
-		server: &http.Server{
-			Addr:    ":3000",
-			Handler: nil,
-		},
-		Mux: chi.NewRouter(),
+		server: &http.Server{},
+		Mux:    chi.NewRouter(),
 	}
-	for _, opt := range opts {
-		opt(a)
-	}
+	a.server.Handler = a.Mux
 	a.boostrap()
 	return a
 }
 
-func (a *app) Start() error {
-	a.server.Handler = a.Mux
+func (a *app) Listen(port string) error {
+	a.server.Addr = fmt.Sprintf(":%s", port)
 	return a.server.ListenAndServe()
-}
-
-func (a *app) WithRouter(f func(r *chi.Mux)) {
-	f(a.Mux)
 }

@@ -6,7 +6,7 @@ import (
 	"github.com/serge1997/go-ddd/internal/application/dto/userdto"
 )
 
-type Raw struct {
+type Row struct {
 	Id         int
 	Content    string
 	PostId     int

@@ -5,7 +5,7 @@ import (
 	"github.com/serge1997/go-ddd/internal/application/dto/userdto"
 )
 
-func ToResponseFromRaw(r commentdto.Raw) commentdto.Response {
+func ToResponseFromRaw(r commentdto.Row) commentdto.Response {
 	return commentdto.Response{
 		Id:        r.Id,
 		Content:   r.Content,
@@ -14,7 +14,7 @@ func ToResponseFromRaw(r commentdto.Raw) commentdto.Response {
 	}
 }
 
-func ToResponseList(rows []commentdto.Raw) []commentdto.Response {
+func ToResponseList(rows []commentdto.Row) []commentdto.Response {
 	var rs []commentdto.Response
 	for _, row := range rows {
 		rs = append(rs, ToResponseFromRaw(row))
