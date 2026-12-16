@@ -11,6 +11,7 @@ func (a *app) boostrap() {
 	if err != nil {
 		panic(err)
 	}
+	a.infra = infra
 	uc, err := provider.NewUseCaseProvider(infra)
 	if err != nil {
 		panic(err)

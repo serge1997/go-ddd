@@ -12,7 +12,7 @@ type usecaseProvider struct {
 	Comment commentuc.UseCase
 }
 
-func NewUseCaseProvider(infra *infraProvider) (*usecaseProvider, error) {
+func NewUseCaseProvider(infra *InfraProvider) (*usecaseProvider, error) {
 	uc := &usecaseProvider{}
 	uc.User = useruc.New(infra.User)
 	uc.Post = postuc.New(infra.Post, infra.User)
