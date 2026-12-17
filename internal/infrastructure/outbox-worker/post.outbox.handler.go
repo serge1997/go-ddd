@@ -6,6 +6,7 @@ import (
 
 	"github.com/serge1997/go-ddd/internal/application/port"
 	"github.com/serge1997/go-ddd/internal/domain/outbox"
+	"github.com/serge1997/go-ddd/internal/domain/post"
 )
 
 type PostOutboxHanlder struct {
@@ -18,12 +19,12 @@ func NewPostOutboxHandler(repository outbox.OutboxRepository, logger port.Logger
 }
 
 func (p PostOutboxHanlder) Handler(ctx context.Context) error {
-	pendings, err := p.repository.FindPending(ctx)
+	pendings, err := p.repository.FindPending(ctx, post.OUTBOX_MODEL_NAME)
 	if err != nil {
 		return err
 	}
 	if len(pendings) >= 1 {
-		p.logger.Info("processing outbox")
+		p.logger.Info("processing outbox", "quantity", len(pendings))
 	} else {
 		p.logger.Warn("empty pending outbox")
 	}

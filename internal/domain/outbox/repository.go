@@ -8,5 +8,5 @@ type OutboxCreatePayload struct {
 }
 type OutboxRepository interface {
 	Save(context.Context, *OutboxCreatePayload) (*Outbox, error)
-	FindPending(context.Context) ([]Outbox, error)
+	FindPending(context.Context, string) ([]Outbox, error)
 }

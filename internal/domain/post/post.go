@@ -9,6 +9,10 @@ import (
 
 var ErrNotAuthor = errors.New("user is not the author of the post")
 
+const (
+	OUTBOX_MODEL_NAME = "Post"
+)
+
 type Post struct {
 	Id        int
 	Title     string

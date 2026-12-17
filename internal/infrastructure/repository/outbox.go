@@ -25,7 +25,11 @@ func (o outboxRepository) Save(ctx context.Context, p *outbox.OutboxCreatePayloa
 	}
 	return outbx, nil
 }
-func (o outboxRepository) FindPending(ctx context.Context) ([]outbox.Outbox, error) {
+func (o outboxRepository) FindPending(ctx context.Context, model string) ([]outbox.Outbox, error) {
 	obx := []outbox.Outbox{}
+	err := o.db.Table("outbox").Find(&obx, "model = ? and status = ?", model, outbox.PENDING.String()).Error
+	if err != nil {
+		return obx, err
+	}
 	return obx, nil
 }
