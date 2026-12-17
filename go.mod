@@ -4,6 +4,7 @@ go 1.24.3
 
 require (
 	ariga.io/atlas-provider-gorm v0.6.1
+	github.com/go-chi/chi v1.5.5
 	github.com/go-chi/chi/v5 v5.5.0
 	golang.org/x/net v0.43.0
 	gorm.io/datatypes v1.2.6

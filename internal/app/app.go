@@ -15,25 +15,24 @@ import (
 	"github.com/serge1997/go-ddd/internal/worker"
 )
 
-type app struct {
+type App struct {
 	*chi.Mux
 	server  *http.Server
 	workers []worker.Worker
 	infra   *provider.InfraProvider
 }
 
-func New() *app {
-	a := &app{
+func New() *App {
+	a := &App{
 		server: &http.Server{},
 		Mux:    chi.NewRouter(),
 	}
 	a.server.Handler = a.Mux
-	a.boostrap()
 	fmt.Println("App initialized", len(a.workers), "workers registered")
 	return a
 }
 
-func (a *app) Listen(port string) error {
+func (a *App) Listen(port string) error {
 	a.server.Addr = fmt.Sprintf(":%s", port)
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, os.Kill, syscall.SIGTERM)
 	defer cancel()
@@ -48,10 +47,14 @@ func (a *app) Listen(port string) error {
 	return a.server.ListenAndServe()
 }
 
-func (a *app) WorkerRegister(providers ...worker.Worker) {
+func (a *App) WorkerRegister(providers ...worker.Worker) {
 	a.workers = append(a.workers, providers...)
 }
 
-func (a *app) Infra() *provider.InfraProvider {
+func (a *App) Infra() *provider.InfraProvider {
 	return a.infra
+}
+
+func (a *App) SetInfra(inf *provider.InfraProvider) {
+	a.infra = inf
 }
