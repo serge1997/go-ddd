@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/serge1997/go-ddd/internal/application/dto/postdto"
+	"github.com/serge1997/go-ddd/internal/domain/outbox"
 	"github.com/serge1997/go-ddd/internal/domain/post"
 	"github.com/serge1997/go-ddd/internal/infrastructure/mapper"
 	"github.com/serge1997/go-ddd/internal/infrastructure/model"
@@ -13,11 +14,12 @@ import (
 )
 
 type postRepository struct {
-	db *gorm.DB
+	db               *gorm.DB
+	outboxRepository outbox.OutboxRepository
 }
 
-func NewPostRepository(db *gorm.DB) postRepository {
-	return postRepository{db}
+func NewPostRepository(db *gorm.DB, outboxRepository outbox.OutboxRepository) postRepository {
+	return postRepository{db, outboxRepository}
 }
 
 func (u postRepository) FindAll(ctx context.Context) ([]*postdto.Row, error) {
@@ -35,11 +37,26 @@ func (u postRepository) FindAll(ctx context.Context) ([]*postdto.Row, error) {
 }
 func (u postRepository) Save(ctx context.Context, post *post.Post) (*postdto.Row, error) {
 	m := model.NewPostModel(post)
-	err := u.db.WithContext(ctx).Save(m).Preload("Author").Error
+	var row *postdto.Row
+	err := u.db.Transaction(func(tx *gorm.DB) error {
+		err := u.db.WithContext(ctx).Save(m).Preload("Author").Error
+		if err != nil {
+			return err
+		}
+		row = mapper.ToPostRaw(m)
+		_, err = u.outboxRepository.Save(ctx, &outbox.OutboxCreatePayload{
+			Model:   "Post",
+			Payload: row,
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
 	if err != nil {
 		return nil, err
 	}
-	return mapper.ToPostRaw(m), nil
+	return row, nil
 }
 
 func (u postRepository) Update(ctx context.Context, post *post.Post) (*postdto.Row, error) {

@@ -8,6 +8,7 @@ import (
 func ToPostRaw(m *model.PostModel) *postdto.Row {
 	return &postdto.Row{
 		Id:         m.Id,
+		Title:      m.Title,
 		Content:    m.Content,
 		CreatedAt:  m.CreatedAt,
 		AuthorId:   m.AuthorId,

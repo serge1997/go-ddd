@@ -37,6 +37,7 @@ func StorePost(usecase postuc.CreateUseCase) http.HandlerFunc {
 			respondWithError(w, http.StatusBadRequest, err)
 			return
 		}
+		dto.AuthorId = 1
 		result := usecase.Execute(r.Context(), dto)
 		if result.IsFail() {
 			respondWithError(w, http.StatusInternalServerError, result.Error())

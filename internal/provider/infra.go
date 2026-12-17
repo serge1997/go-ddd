@@ -18,8 +18,9 @@ type InfraProvider struct {
 
 func NewInfraProvider(db *gorm.DB) (*InfraProvider, error) {
 	infra := &InfraProvider{}
+	infra.Outbox = repository.NewOutboxRepository(db)
 	infra.User = repository.NewUserRepository(db)
-	infra.Post = repository.NewPostRepository(db)
+	infra.Post = repository.NewPostRepository(db, infra.Outbox)
 	infra.Comment = repository.NewCommentRepository(db)
 	infra.Outbox = repository.NewOutboxRepository(db)
 	return infra, nil

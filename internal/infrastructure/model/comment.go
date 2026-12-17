@@ -9,10 +9,12 @@ import (
 type CommentModel struct {
 	Id        int `gorm:"primaryKey"`
 	Content   string
-	AuthorId  int
-	PostId    int
-	CreatedAt time.Time
-	Author    UserModel `gorm:"foreignKey:AuthorId"`
+	AuthorId  int        `gorm:"column:author_id"`
+	PostId    int        `gorm:"column:post_id"`
+	CreatedAt time.Time  `gorm:"colum:created_at"`
+	UpdatedAt *time.Time `gorm:"column:updated_at"`
+	Author    UserModel  `gorm:"foreignKey:AuthorId"`
+	Post      PostModel  `gorm:"foreignKey:PostId"`
 }
 
 func (c CommentModel) TableName() string {

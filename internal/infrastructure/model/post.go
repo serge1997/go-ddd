@@ -11,7 +11,7 @@ type PostModel struct {
 	gorm.Model
 	Id       int       `gorm:"primaryKey"`
 	Title    string    `gorm:"column:title"`
-	Content  string    `gorm:"column:title"`
+	Content  string    `gorm:"column:content"`
 	AuthorId int       `gorm:"column:author_id"`
 	Author   UserModel `gorm:"foreignKey:AuthorId"`
 }
