@@ -22,6 +22,5 @@ func NewInfraProvider(db *gorm.DB) (*InfraProvider, error) {
 	infra.User = repository.NewUserRepository(db)
 	infra.Post = repository.NewPostRepository(db, infra.Outbox)
 	infra.Comment = repository.NewCommentRepository(db)
-	infra.Outbox = repository.NewOutboxRepository(db)
 	return infra, nil
 }
