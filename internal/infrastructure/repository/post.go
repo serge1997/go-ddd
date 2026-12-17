@@ -36,21 +36,13 @@ func (u postRepository) FindAll(ctx context.Context) ([]*postdto.Row, error) {
 	return rows, nil
 }
 func (u postRepository) Save(ctx context.Context, post *post.Post) (*postdto.Row, error) {
-	m := model.NewPostModel(post)
 	var row *postdto.Row
 	err := u.db.Transaction(func(tx *gorm.DB) error {
-		err := u.db.WithContext(ctx).Save(m).Preload("Author").Error
+		rw, err := u.write(ctx, post)
 		if err != nil {
 			return err
 		}
-		row = mapper.ToPostRaw(m)
-		_, err = u.outboxRepository.Save(ctx, &outbox.OutboxCreatePayload{
-			Model:   "Post",
-			Payload: row,
-		})
-		if err != nil {
-			return err
-		}
+		row = rw
 		return nil
 	})
 	if err != nil {
@@ -93,4 +85,21 @@ func (u postRepository) FindByAuthor(ctx context.Context, authorId int) ([]postd
 		return nil, err
 	}
 	return rows, nil
+}
+
+func (u postRepository) write(ctx context.Context, post *post.Post) (*postdto.Row, error) {
+	m := model.NewPostModel(post)
+	err := u.db.WithContext(ctx).Save(m).Preload("Author").Error
+	if err != nil {
+		return nil, err
+	}
+	row := mapper.ToPostRaw(m)
+	_, err = u.outboxRepository.Save(ctx, &outbox.OutboxCreatePayload{
+		Model:   "Post",
+		Payload: row,
+	})
+	if err != nil {
+		return nil, err
+	}
+	return row, nil
 }
